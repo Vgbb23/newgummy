@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -14,6 +13,12 @@
   body {
     @apply font-sans bg-white text-slate-900 antialiased;
   }
+}
+
+/* Seções abaixo da dobra: o browser pode adiar layout/pintura até perto da viewport */
+.defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
 }
 
 .no-scrollbar::-webkit-scrollbar {

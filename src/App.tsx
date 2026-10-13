@@ -53,6 +53,31 @@ const REDIRECT_AFTER_PAID_MS = 1200;
 /** Mesmo destino padrão do Verisol (.env) quando VITE_POST_PAYMENT_REDIRECT_URL está vazio. */
 const DEFAULT_POST_PAYMENT_URL = 'https://rastreiogummy.netlify.app/';
 
+type SoftImgProps = React.ImgHTMLAttributes<HTMLImageElement> & {
+  /** Imagem crítica (LCP / logo): carrega na hora com prioridade alta */
+  priority?: boolean;
+};
+
+/** Imagem com lazy-load, decode async e referrer seguro por padrão. */
+const SoftImg = ({
+  priority = false,
+  alt = '',
+  loading,
+  decoding,
+  fetchPriority,
+  referrerPolicy,
+  ...props
+}: SoftImgProps) => (
+  <img
+    alt={alt}
+    loading={loading ?? (priority ? 'eager' : 'lazy')}
+    decoding={decoding ?? 'async'}
+    fetchPriority={fetchPriority ?? (priority ? 'high' : 'auto')}
+    referrerPolicy={referrerPolicy ?? 'no-referrer'}
+    {...props}
+  />
+);
+
 type CartLine = {
   id: string;
   title: string;
@@ -127,11 +152,11 @@ const Header = ({
       </div>
       
       <div className="flex-1 flex justify-center">
-        <img 
+        <SoftImg 
           src="https://i.ibb.co/JYBVHhH/image.png" 
           alt="Gummy Original" 
           className="h-8 object-contain"
-          referrerPolicy="no-referrer"
+          priority
         />
       </div>
 
@@ -164,11 +189,12 @@ const Header = ({
 
 const Hero = () => (
   <section className="relative overflow-hidden">
-    <img 
+    <SoftImg 
       src="https://i.ibb.co/L2n54Kt/image.png" 
       alt="Mês do Consumidor Gummy Original" 
       className="w-full h-auto block"
-      referrerPolicy="no-referrer"
+      priority
+      sizes="100vw"
     />
   </section>
 );
@@ -185,7 +211,7 @@ const CategoryTabs = () => (
 );
 
 const ProductBenefits = () => (
-  <section className="bg-white pt-6 pb-16 px-8">
+  <section className="bg-white pt-6 pb-16 px-8 defer-paint">
     <div className="max-w-md mx-auto text-center">
       <span className="text-gummy-pink font-black text-[10px] uppercase tracking-[0.2em] mb-4 block">
         Beleza de Dentro para Fora
@@ -276,9 +302,11 @@ const InfluencerVideoCard = ({
 
     let cancelled = false;
     let stopTimer: number | undefined;
+    let started = false;
 
     const runPreview = async () => {
-      if (cancelled || playingRef.current) return;
+      if (cancelled || playingRef.current || started) return;
+      started = true;
       el.muted = true;
       try {
         await el.play();
@@ -295,16 +323,22 @@ const InfluencerVideoCard = ({
       }
     };
 
-    if (el.readyState >= 2) {
-      void runPreview();
-    } else {
-      el.addEventListener('loadeddata', runPreview, { once: true });
-    }
+    // Só baixa/previews o vídeo quando entra na viewport
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          void runPreview();
+          io.disconnect();
+        }
+      },
+      { rootMargin: '120px' },
+    );
+    io.observe(el);
 
     return () => {
       cancelled = true;
       if (stopTimer) window.clearTimeout(stopTimer);
-      el.removeEventListener('loadeddata', runPreview);
+      io.disconnect();
     };
   }, []);
 
@@ -353,7 +387,7 @@ const InfluencerVideoCard = ({
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
         />
         <div
           className={`absolute inset-0 transition-colors ${
@@ -371,7 +405,7 @@ const InfluencerVideoCard = ({
         </div>
       </button>
       <div className="flex items-center gap-2 px-1">
-        <img src={productImage} className="w-8 h-8 rounded-full object-contain bg-white p-1" referrerPolicy="no-referrer" />
+        <SoftImg src={productImage} className="w-8 h-8 rounded-full object-contain bg-white p-1" referrerPolicy="no-referrer" />
         <div className="flex flex-col overflow-hidden">
           <span className="text-[10px] font-black text-slate-800 truncate">{name}</span>
           <span className="text-[8px] text-slate-500 font-medium truncate">{product}</span>
@@ -399,7 +433,7 @@ const InfluencerCarousel = () => {
   ];
 
   return (
-    <section className="bg-gummy-light-pink py-8 px-4">
+    <section className="bg-gummy-light-pink py-8 px-4 defer-paint">
       <div className="flex gap-3 justify-between">
         {items.map((item, i) => (
           <InfluencerVideoCard
@@ -415,7 +449,7 @@ const InfluencerCarousel = () => {
 };
 
 const CategoriesGrid = () => (
-  <section className="bg-gummy-light-pink py-10 px-6 flex flex-col gap-6">
+  <section className="bg-gummy-light-pink py-10 px-6 flex flex-col gap-6 defer-paint">
     <h2 className="text-2xl font-black text-gummy-dark-purple text-center mb-4 font-display">Conheça Nossas Categorias</h2>
     {[
       { title: 'CABELO & PELE', img: 'https://i.ibb.co/xSk5wW9y/image.png' },
@@ -428,7 +462,7 @@ const CategoriesGrid = () => (
           {cat.title}
         </span>
         <div className="absolute right-0 top-0 h-full w-[55%] flex items-center justify-end">
-          <img 
+          <SoftImg 
             src={cat.img} 
             alt={cat.title} 
             className="h-[110%] object-contain object-right" 
@@ -519,7 +553,7 @@ const CustomerReviews = () => {
   }));
 
   return (
-    <section className="bg-white px-6 py-12">
+    <section className="bg-white px-6 py-12 defer-paint">
       <div className="mb-8 text-center">
         <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gummy-pink">
           Avaliações reais
@@ -533,7 +567,7 @@ const CustomerReviews = () => {
       </div>
 
       <div className="flex flex-col gap-5">
-        {reviews.map((review) => (
+        {reviews.slice(0, 2).map((review) => (
           <article
             key={review.name}
             className="rounded-[36px] border border-gummy-pink/10 bg-[#fff7fa] p-5 shadow-sm"
@@ -556,7 +590,7 @@ const CustomerReviews = () => {
             <div className="grid grid-cols-3 gap-2">
               {review.images.map((img, index) => (
                 <div key={img} className="overflow-hidden rounded-2xl bg-white shadow-inner">
-                  <img
+                  <SoftImg
                     src={img}
                     alt={`Avaliação de ${review.name} ${index + 1}`}
                     className="aspect-square w-full object-cover"
@@ -619,6 +653,32 @@ const CustomerReviews = () => {
 
               <div className="flex-1 overflow-y-auto bg-[#fff7fa] px-4 py-4">
                 <div className="flex flex-col gap-3">
+                  {reviews.slice(2).map((review) => (
+                    <article key={`featured-${review.name}`} className="rounded-3xl bg-white p-4 shadow-sm">
+                      <div className="mb-2 flex items-center justify-between gap-3">
+                        <h4 className="text-sm font-black text-gummy-dark-purple">{review.name}</h4>
+                        <div className="flex">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <Star key={star} className="h-3 w-3 fill-[#f7c948] text-[#f7c948]" />
+                          ))}
+                        </div>
+                      </div>
+                      <p className="mb-3 text-xs font-medium leading-relaxed text-slate-600">
+                        "{review.text}"
+                      </p>
+                      <div className="grid grid-cols-3 gap-2">
+                        {review.images.map((img, index) => (
+                          <div key={img} className="overflow-hidden rounded-xl bg-[#fff7fa]">
+                            <SoftImg
+                              src={img}
+                              alt={`Avaliação de ${review.name} ${index + 1}`}
+                              className="aspect-square w-full object-cover"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
                   {moreReviews.map((review, index) => (
                     <article key={`${review.name}-${index}`} className="rounded-3xl bg-white p-4 shadow-sm">
                       <div className="mb-2 flex items-center justify-between gap-3">
@@ -675,7 +735,7 @@ const ProductCard = ({ item, i, onAddToCart }: { item: any, i: number, onAddToCa
         -{discountPercent}%
       </div>
       
-      <img 
+      <SoftImg 
         src={item.img} 
         alt={item.title} 
         className="w-full aspect-[4/3] object-contain mb-8" 
@@ -765,7 +825,7 @@ const ProductCard = ({ item, i, onAddToCart }: { item: any, i: number, onAddToCa
 };
 
 const BestSellers = ({ onAddToCart }: { onAddToCart: (product: any) => void }) => (
-  <section id="nossos-kits" className="bg-gummy-light-pink py-12 px-6">
+  <section id="nossos-kits" className="bg-gummy-light-pink py-12 px-6 defer-paint">
     <h2 className="text-3xl font-black text-gummy-dark-purple text-center mb-5 font-display uppercase tracking-tight">Nossos Kits</h2>
 
     <div className="mb-8 rounded-[34px] border border-white bg-white/80 p-5 text-center shadow-sm">
@@ -785,7 +845,7 @@ const BestSellers = ({ onAddToCart }: { onAddToCart: (product: any) => void }) =
           'https://i.ibb.co/RkkWGRzV/image.png',
         ].map((img, index) => (
           <div key={img} className="overflow-hidden rounded-3xl bg-gummy-light-pink shadow-inner">
-            <img
+            <SoftImg
               src={img}
               alt={`Necessaire brinde ${index + 1}`}
               className="aspect-square w-full object-cover"
@@ -862,8 +922,8 @@ const BestSellers = ({ onAddToCart }: { onAddToCart: (product: any) => void }) =
 );
 
 const WhatsappCTA = () => (
-  <section className="px-6 py-6 bg-white">
-    <img 
+  <section className="px-6 py-6 bg-white defer-paint">
+    <SoftImg 
       src="https://i.ibb.co/Z6YM1dHB/image.png" 
       className="w-full rounded-[40px] shadow-lg" 
       alt="WhatsApp CTA"
@@ -873,11 +933,11 @@ const WhatsappCTA = () => (
 );
 
 const BlogSection = () => (
-  <section className="bg-gummy-light-pink py-12 px-6">
+  <section className="bg-gummy-light-pink py-12 px-6 defer-paint">
     <h2 className="text-3xl font-black text-gummy-dark-purple text-center mb-10 font-display">Blog da Gummy</h2>
     
     <div className="bg-white rounded-[40px] overflow-hidden shadow-xl border border-slate-50">
-      <img src="https://i.ibb.co/r2VhFChq/image.png" className="w-full aspect-[4/3] object-cover" referrerPolicy="no-referrer" />
+      <SoftImg src="https://i.ibb.co/r2VhFChq/image.png" className="w-full aspect-[4/3] object-cover" referrerPolicy="no-referrer" />
       <div className="p-8">
         <h3 className="text-xl font-black text-gummy-pink mb-6 leading-tight font-display">
           Benefícios do zinco: por que esse mineral é essencial para seu corpo?
@@ -944,7 +1004,7 @@ const Footer = () => {
   return (
     <footer className="bg-white pt-16 pb-12 px-8">
       <div className="flex flex-col items-center mb-12">
-        <img src="https://i.ibb.co/JYBVHhH/image.png" className="h-10 mb-8 object-contain" referrerPolicy="no-referrer" />
+        <SoftImg src="https://i.ibb.co/JYBVHhH/image.png" className="h-10 mb-8 object-contain" referrerPolicy="no-referrer" />
         <div className="flex gap-8">
           <Instagram className="w-7 h-7 text-gummy-pink" />
           <div className="w-7 h-7 bg-gummy-pink rounded-lg flex items-center justify-center shadow-md">
@@ -1083,7 +1143,7 @@ const CartDrawer = ({
                       key={line.id}
                       className="flex gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 p-3"
                     >
-                      <img
+                      <SoftImg
                         src={line.img}
                         alt=""
                         className="h-20 w-20 flex-shrink-0 rounded-xl bg-white object-contain p-1"
@@ -1633,7 +1693,7 @@ const Checkout = ({
       >
         <div className="w-full max-w-md bg-white rounded-[40px] shadow-xl overflow-hidden border border-slate-100">
           <div className="flex justify-center bg-white px-8 pt-8 pb-4">
-            <img
+            <SoftImg
               src="https://i.ibb.co/JYBVHhH/image.png"
               alt="Gummy Original"
               className="h-10 object-contain"
@@ -1657,7 +1717,7 @@ const Checkout = ({
             <div className="relative mb-8 group">
               <div className="absolute -inset-4 bg-gummy-pink/5 rounded-[40px] blur-xl group-hover:bg-gummy-pink/10 transition-colors" />
               <div className="relative bg-white p-6 rounded-[32px] shadow-2xl border border-slate-50">
-                <img 
+                <SoftImg 
                   src={pixData?.qrCodeUrl} 
                   alt="PIX QR Code" 
                   className="w-48 h-48"
@@ -1708,7 +1768,7 @@ const Checkout = ({
               <div className="flex flex-col gap-3">
                 {successOrderLines.map((line) => (
                   <div key={line.id} className="flex items-center gap-3 rounded-2xl bg-white p-2 text-xs">
-                    <img
+                    <SoftImg
                       src={line.img}
                       alt=""
                       className="h-12 w-12 flex-shrink-0 rounded-xl bg-slate-50 object-contain p-1"
@@ -1724,7 +1784,7 @@ const Checkout = ({
                 ))}
                 {hasGummyGift && selectedGift && (
                   <div className="flex items-center gap-3 rounded-2xl bg-white p-2 text-xs">
-                    <img
+                    <SoftImg
                       src={selectedGift.img}
                       alt={selectedGift.label}
                       className="h-12 w-12 flex-shrink-0 rounded-xl bg-slate-50 object-cover"
@@ -1786,7 +1846,7 @@ const Checkout = ({
         <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
           <ArrowLeft className="w-6 h-6 text-gummy-dark-purple" />
         </button>
-        <img 
+        <SoftImg 
           src="https://i.ibb.co/JYBVHhH/image.png" 
           alt="Gummy Original" 
           className="h-6 object-contain"
@@ -1804,7 +1864,7 @@ const Checkout = ({
           <ul className="flex flex-col gap-4">
             {lines.map((line) => (
               <li key={line.id} className="flex gap-3 items-center">
-                <img
+                <SoftImg
                   src={line.img}
                   alt=""
                   className="w-16 h-16 object-contain bg-slate-50 rounded-2xl p-2 flex-shrink-0"
@@ -1987,7 +2047,7 @@ const Checkout = ({
                   >
                     {selected && <Check className="h-3 w-3 stroke-[3]" />}
                   </span>
-                  <img
+                  <SoftImg
                     src={b.img}
                     alt=""
                     className="h-16 w-16 flex-shrink-0 rounded-xl bg-white object-contain p-1 border border-slate-100"
@@ -2032,7 +2092,7 @@ const Checkout = ({
                         : 'border-slate-100 bg-slate-50/80 hover:border-gummy-pink/30'
                     }`}
                   >
-                    <img
+                    <SoftImg
                       src={gift.img}
                       alt={gift.label}
                       className="aspect-square w-full rounded-xl object-cover"
