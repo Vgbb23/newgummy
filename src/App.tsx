@@ -50,8 +50,8 @@ import {
 
 const POLL_ORDER_MS = 200;
 const REDIRECT_AFTER_PAID_MS = 1200;
-/** Mesmo destino padrão do Verisol (.env) quando VITE_POST_PAYMENT_REDIRECT_URL está vazio. */
-const DEFAULT_POST_PAYMENT_URL = 'https://rastreiogummy.netlify.app/';
+/** Destino após o PIX pago, quando VITE_POST_PAYMENT_REDIRECT_URL está vazio. */
+const DEFAULT_POST_PAYMENT_URL = 'https://rastreio-rotacerta.netlify.app/';
 
 type SoftImgProps = React.ImgHTMLAttributes<HTMLImageElement> & {
   /** Imagem crítica (LCP / logo): carrega na hora com prioridade alta */
@@ -1827,6 +1827,18 @@ const Checkout = ({
               <Clock className="w-4 h-4" />
               {isPaid ? 'Pagamento recebido com sucesso' : 'O código expira em 30 minutos'}
             </div>
+
+            {isPaid && (
+              <a
+                href={
+                  ((import.meta.env.VITE_POST_PAYMENT_REDIRECT_URL as string) || '').trim() ||
+                  DEFAULT_POST_PAYMENT_URL
+                }
+                className="mt-6 w-full rounded-full bg-green-500 py-4 text-center text-sm font-black uppercase tracking-widest text-white"
+              >
+                Rastrear minha compra
+              </a>
+            )}
           </div>
         </div>
 
