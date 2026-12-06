@@ -4,15 +4,15 @@
  */
 
 import React, { useEffect, useState, useRef } from 'react';
-import { 
-  Menu, 
-  Search, 
-  User, 
-  Bell, 
-  ShoppingCart, 
-  ChevronRight, 
-  ChevronDown, 
-  Instagram, 
+import {
+  Menu,
+  Search,
+  User,
+  Bell,
+  ShoppingCart,
+  ChevronRight,
+  ChevronDown,
+  Instagram,
   Youtube,
   Plus,
   Minus,
@@ -38,6 +38,7 @@ import {
   Sparkles,
   Play,
   Pause,
+  Gift,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { persistFullQuery, mergeStoredQueryParams } from './utils/campaignQuery';
@@ -142,42 +143,36 @@ const Header = ({
   onOpenCart: () => void;
 }) => (
   <header className="sticky top-0 z-50 bg-white shadow-sm">
-    <div className="bg-gummy-pink text-white text-[10px] font-bold py-2 px-4 text-center uppercase tracking-wider">
-      Frete Grátis para todo o Brasil!
+    <div className="bg-loja-rosa text-white text-[9px] min-[340px]:text-[10px] min-[375px]:text-[11px] font-bold py-2 px-2 text-center uppercase tracking-normal min-[340px]:tracking-wide leading-tight">
+      🎄 Natal Gummy · Frete Grátis para todo o Brasil
     </div>
     <div className="flex items-center justify-between px-4 py-3">
-      <div className="flex items-center gap-4">
-        <Menu className="w-6 h-6 text-gummy-pink" />
-        <Search className="w-6 h-6 text-gummy-pink" />
-      </div>
-      
+      <a
+        href="#nossos-kits"
+        className="w-24 flex items-center gap-1 text-[10px] min-[360px]:text-[11px] font-black uppercase tracking-wider text-loja-rosa"
+      >
+        <Gift className="w-4 h-4" /> <span className="hidden min-[340px]:inline">Presentes</span>
+      </a>
+
       <div className="flex-1 flex justify-center">
-        <SoftImg 
-          src="https://i.ibb.co/JYBVHhH/image.png" 
-          alt="Gummy Original" 
+        <SoftImg
+          src="https://i.ibb.co/JYBVHhH/image.png"
+          alt="Gummy Original"
           className="h-8 object-contain"
           priority
         />
       </div>
 
-      <div className="flex items-center gap-2">
-        <User className="w-6 h-6 text-gummy-pink" />
-        <div className="w-10 h-5 bg-slate-100 rounded-full relative p-0.5 flex items-center border border-slate-200">
-          <div className="w-4 h-4 bg-gummy-pink rounded-full ml-auto shadow-sm" />
-        </div>
-        <div className="relative">
-          <Bell className="w-6 h-6 text-gummy-pink" />
-          <span className="absolute top-0 right-0 w-2 h-2 bg-gummy-pink rounded-full border border-white" />
-        </div>
+      <div className="w-24 flex justify-end">
         <button
           type="button"
           onClick={onOpenCart}
-          className="relative p-1 rounded-full hover:bg-gummy-light-pink/50 transition-colors"
+          className="relative p-1 rounded-full hover:bg-loja-creme transition-colors"
           aria-label="Abrir carrinho"
         >
-          <ShoppingCart className="w-6 h-6 text-gummy-pink" />
+          <ShoppingCart className="w-6 h-6 text-loja-rosa" />
           {cartItemCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-gummy-pink text-white text-[10px] font-black border-2 border-white">
+            <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-loja-rosa text-white text-[10px] font-black border-2 border-white">
               {cartItemCount > 99 ? '99+' : cartItemCount}
             </span>
           )}
@@ -189,85 +184,74 @@ const Header = ({
 
 const Hero = () => (
   <section className="relative overflow-hidden">
-    <SoftImg 
-      src="https://i.ibb.co/L2n54Kt/image.png" 
-      alt="Mês do Consumidor Gummy Original" 
-      className="w-full h-auto block"
-      priority
-      sizes="100vw"
-    />
+    <a href="#nossos-kits" aria-label="Escolher presentes" className="block">
+      <SoftImg
+        src="/hero-natal.webp"
+        alt="Natal Gummy Original - O Natal tem sabor de cuidado"
+        className="w-full h-auto block"
+        width={820}
+        height={1000}
+        priority
+        sizes="100vw"
+      />
+    </a>
   </section>
 );
 
-const CategoryTabs = () => (
-  <div className="bg-white px-6 pt-4 pb-1 flex justify-center">
-    <a 
-      href="#nossos-kits"
-      className="w-full btn-pink-gradient text-white py-4 rounded-full font-black text-lg shadow-xl active:scale-95 transition-transform uppercase tracking-tight text-center flex items-center justify-center"
-    >
-      QUERO MEUS GUMMYS!
-    </a>
-  </div>
-);
+const BENEFITS = [
+  {
+    title: 'Absorção Superior',
+    desc: 'A mastigação já inicia a digestão e facilita a absorção dos nutrientes.',
+    icon: Sparkles,
+  },
+  {
+    title: 'Praticidade',
+    desc: 'Leve para qualquer lugar. Sem cápsula e sem precisar de água.',
+    icon: Clock,
+  },
+  {
+    title: 'Fórmula Concentrada',
+    desc: 'Máxima potência em cada goma, feita por especialistas em nutrição.',
+    icon: Gem,
+  },
+  {
+    title: 'Sabor Irresistível',
+    desc: 'O ritual de saúde que você vai querer repetir todos os dias.',
+    icon: Heart,
+  },
+];
 
 const ProductBenefits = () => (
-  <section className="bg-white pt-6 pb-16 px-8 defer-paint">
-    <div className="max-w-md mx-auto text-center">
-      <span className="text-gummy-pink font-black text-[10px] uppercase tracking-[0.2em] mb-4 block">
-        Beleza de Dentro para Fora
+  <section className="bg-white px-4 min-[360px]:px-5 pt-8 pb-9">
+    <div className="text-center">
+      <span className="inline-flex rounded-full bg-loja-creme px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-loja-rosa">
+        Beleza de dentro para fora
       </span>
-      <h2 className="text-3xl font-black text-gummy-dark-purple leading-tight mb-6 font-display">
-        Por que escolher a <span className="text-gummy-pink italic">Gummy®?</span>
+      <h2 className="mt-3 text-[26px] min-[360px]:text-3xl font-black leading-tight text-gummy-dark-purple font-display">
+        Por que escolher a <span className="text-loja-rosa italic">Gummy®?</span>
       </h2>
-      <p className="text-slate-500 font-medium mb-12 leading-relaxed text-sm">
-        Nossa fórmula exclusiva foi desenvolvida por especialistas para entregar o máximo de nutrição com o sabor que você ama.
+      <p className="mx-auto mt-2 max-w-[300px] text-balance text-sm font-medium leading-relaxed text-slate-500">
+        Nutrição de verdade, com o sabor que você ama.
       </p>
+    </div>
 
-      <div className="flex flex-col gap-4">
-        {[
-          {
-            title: 'Absorção Superior',
-            desc: 'A mastigação inicia a digestão, facilitando a absorção dos nutrientes pelo corpo.',
-            icon: (
-              <span className="relative flex h-5 w-5 items-center justify-center">
-                <Star className="h-5 w-5" strokeWidth={1.5} />
-                <Plus className="absolute -right-1 -top-0.5 h-2 w-2" strokeWidth={2.5} />
-              </span>
-            ),
-          },
-          {
-            title: 'Praticidade no Dia a Dia',
-            desc: 'Leve seus Gummys para qualquer lugar. Saúde sem complicação e sem precisar de água.',
-            icon: <Truck className="h-5 w-5" strokeWidth={1.5} />,
-          },
-          {
-            title: 'Fórmula Concentrada',
-            desc: 'Máxima potência em cada goma, desenvolvida por especialistas em nutrição.',
-            icon: <Gem className="h-5 w-5" strokeWidth={1.5} />,
-          },
-          {
-            title: 'Sabor Irresistível',
-            desc: 'O ritual de saúde que você realmente vai querer repetir todos os dias.',
-            icon: <Heart className="h-5 w-5" strokeWidth={1.5} />,
-          },
-        ].map((benefit, i) => (
-          <div
-            key={i}
-            className="flex items-center gap-5 rounded-[32px] border border-[#FCEEF2] bg-[#FFF9FA] p-6 text-left"
-          >
-            <div
-              className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-white text-[#B85C7E] shadow-[0_4px_6px_rgba(0,0,0,0.05)]"
-            >
-              {benefit.icon}
-            </div>
-            <div className="min-w-0">
-              <h4 className="mb-1 text-base font-bold text-[#2D3748]">{benefit.title}</h4>
-              <p className="text-sm font-normal leading-relaxed text-[#8E9AAF]">{benefit.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
+    <div className="mt-6 grid grid-cols-2 gap-3">
+      {BENEFITS.map(({ title, desc, icon: Icon }) => (
+        <div
+          key={title}
+          className="flex flex-col rounded-3xl border border-loja-rosa/10 bg-loja-creme p-3.5 min-[360px]:p-4"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-loja-rosa text-white shadow-[0_6px_14px_rgba(209,77,133,0.30)]">
+            <Icon className="h-5 w-5" strokeWidth={2} />
+          </span>
+          <h3 className="mt-3 text-[13px] min-[360px]:text-sm font-black leading-tight text-gummy-dark-purple">
+            {title}
+          </h3>
+          <p className="mt-1 text-[11px] min-[360px]:text-xs font-medium leading-snug text-slate-500">
+            {desc}
+          </p>
+        </div>
+      ))}
     </div>
   </section>
 );
@@ -448,28 +432,35 @@ const InfluencerCarousel = () => {
   );
 };
 
-const CategoriesGrid = () => (
-  <section className="bg-gummy-light-pink py-10 px-6 flex flex-col gap-6 defer-paint">
-    <h2 className="text-2xl font-black text-gummy-dark-purple text-center mb-4 font-display">Conheça Nossas Categorias</h2>
+const CategoriesShowcase = () => (
+  <section className="bg-gummy-light-pink py-10 px-4 min-[360px]:px-6 flex flex-col gap-5 defer-paint">
+    <h2 className="text-2xl font-black text-gummy-dark-purple text-center mb-2 font-display">Conheça Nossas Categorias</h2>
     {[
-      { title: 'CABELO & PELE', img: 'https://i.ibb.co/xSk5wW9y/image.png' },
-      { title: 'METABOLISMO', img: 'https://i.ibb.co/HDxQ7P5m/image.png' },
-      { title: 'SONO E IMUNIDADE', img: 'https://i.ibb.co/0wFW3KJ/image.png' },
-      { title: 'HAIRCARE', img: 'https://i.ibb.co/yBYhGMDG/image.png' },
-    ].map((cat, i) => (
-      <div key={i} className="bg-white rounded-full px-10 flex items-center justify-between shadow-md relative overflow-hidden h-32 border border-slate-50">
-        <span className="text-base font-black text-gummy-dark-purple z-10 font-display tracking-tight w-1/2 leading-tight">
+      { title: 'CABELO & PELE', img: 'https://i.ibb.co/xSk5wW9y/image.png', href: '#kit-hair' },
+      { title: 'METABOLISMO', img: 'https://i.ibb.co/HDxQ7P5m/image.png', href: '#kit-apple' },
+      { title: 'SONO E IMUNIDADE', img: 'https://i.ibb.co/0wFW3KJ/image.png', href: '#kit-night' },
+      { title: 'HAIRCARE', img: 'https://i.ibb.co/yBYhGMDG/image.png', href: '#kit-cronograma' },
+    ].map((cat) => (
+      <a
+        key={cat.title}
+        href={cat.href}
+        className="bg-white rounded-full pl-7 min-[360px]:pl-10 pr-4 flex items-center justify-between shadow-md relative overflow-hidden h-28 min-[360px]:h-32 border border-slate-50 active:scale-[0.98] transition-transform"
+      >
+        <span className="text-sm min-[360px]:text-base font-black text-gummy-dark-purple z-10 font-display tracking-tight w-1/2 leading-tight">
           {cat.title}
+          <span className="mt-1 flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-loja-rosa">
+            Ver kits <ChevronRight className="h-3 w-3" />
+          </span>
         </span>
         <div className="absolute right-0 top-0 h-full w-[55%] flex items-center justify-end">
-          <SoftImg 
-            src={cat.img} 
-            alt={cat.title} 
-            className="h-[110%] object-contain object-right" 
-            referrerPolicy="no-referrer" 
+          <SoftImg
+            src={cat.img}
+            alt={cat.title}
+            className="h-[110%] object-contain object-right"
+            referrerPolicy="no-referrer"
           />
         </div>
-      </div>
+      </a>
     ))}
   </section>
 );
@@ -553,12 +544,12 @@ const CustomerReviews = () => {
   }));
 
   return (
-    <section className="bg-white px-6 py-12 defer-paint">
+    <section className="bg-white px-4 min-[360px]:px-6 py-12 defer-paint">
       <div className="mb-8 text-center">
         <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gummy-pink">
           Avaliações reais
         </span>
-        <h2 className="mt-3 text-3xl font-black leading-tight text-gummy-dark-purple font-display">
+        <h2 className="mt-3 text-[26px] min-[360px]:text-3xl font-black leading-tight text-gummy-dark-purple font-display">
           Quem comprou, amou
         </h2>
         <p className="mx-auto mt-3 max-w-xs text-sm font-medium leading-relaxed text-slate-500">
@@ -706,13 +697,17 @@ const CustomerReviews = () => {
   );
 };
 
-const ProductCard = ({ item, i, onAddToCart }: { item: any, i: number, onAddToCart: (p: any) => void, key?: any }) => {
-  const [quantity, setQuantity] = useState(1);
+const fmtBRL = (n: number) => n.toFixed(2).replace('.', ',');
+
+const ProductCard = ({ item, onAddToCart }: { item: any, onAddToCart: (p: any) => void, key?: any }) => {
   const hasSelector = !item.hideQuantity;
-  const hasGuaranteedGift = item.giftEligible || quantity === 3;
+  const isKit = item.title.toLowerCase().includes('kit');
+  const [quantity, setQuantity] = useState(hasSelector && !isKit ? 3 : 1);
+  const unitLabel = (q: number) => (isKit ? (q === 1 ? 'Kit' : 'Kits') : q === 1 ? 'Pote' : 'Potes');
+  const hasGuaranteedGift = item.giftEligible || quantity >= GIFT_MIN_POT_COUNT;
 
   const baseOldPrice = parseFloat(item.oldPrice.replace(',', '.'));
-  
+
   const getPrice = (q: number) => {
     if (item.prices && item.prices[q]) {
       return parseFloat(item.prices[q].replace(',', '.'));
@@ -725,128 +720,172 @@ const ProductCard = ({ item, i, onAddToCart }: { item: any, i: number, onAddToCa
   };
 
   const currentPriceValue = getPrice(quantity);
-  const currentPrice = currentPriceValue.toFixed(2).replace('.', ',');
-  // Calculate real discount percentage
-  const discountPercent = Math.round((1 - (currentPriceValue / (baseOldPrice * quantity))) * 100);
+  const currentPrice = fmtBRL(currentPriceValue);
+  const oldTotal = baseOldPrice * quantity;
+  const discountPercent = Math.round((1 - currentPriceValue / oldTotal) * 100);
+  const perUnit = currentPriceValue / quantity;
+
+  const tagline = hasSelector
+    ? `${isKit ? 'Mix completo' : 'Tratamento'} para ${quantity * 30} dias`
+    : item.priceTagline;
 
   return (
-    <div className="bg-[#fdf0f5] rounded-[60px] p-10 flex flex-col items-center shadow-sm relative border border-white/50">
-      <div className="absolute top-8 left-8 bg-[#d4f58c] text-[#3f3d56] text-sm font-black px-4 py-1.5 rounded-full">
-        -{discountPercent}%
-      </div>
-      
-      <SoftImg 
-        src={item.img} 
-        alt={item.title} 
-        className="w-full aspect-[4/3] object-contain mb-8" 
-        referrerPolicy="no-referrer" 
-      />
-      
-      <h3 className="text-2xl font-black text-[#3f3d56] text-center mb-4 leading-tight max-w-[280px] font-display">
-        {item.title}
-      </h3>
-
-      {item.benefits && (
-        <ul className="w-full mb-7 flex flex-col gap-2 rounded-[28px] bg-white/75 px-5 py-4 text-left shadow-sm border border-white">
-          {item.benefits.map((benefit: string) => (
-            <li key={benefit} className="flex items-start gap-2 text-xs font-bold leading-snug text-[#3f3d56]">
-              <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#d14d85]" strokeWidth={3} />
-              <span>{benefit}</span>
-            </li>
-          ))}
-        </ul>
+    <article
+      id={item.id}
+      className="relative scroll-mt-32 overflow-hidden rounded-[28px] border border-loja-rosa/10 bg-white shadow-[0_10px_30px_rgba(209,77,133,0.10)]"
+    >
+      {item.highlight && (
+        <div className="bg-loja-rosa py-1.5 text-center text-[11px] font-black uppercase tracking-[0.18em] text-white">
+          ⭐ {item.highlight}
+        </div>
       )}
 
-      {hasSelector && (
-        <div className="flex flex-col items-center gap-4 mb-8 w-full">
-          <span className="text-[10px] font-black text-[#d14d85] uppercase tracking-[0.2em]">Escolha a quantidade:</span>
-          <div className="flex gap-2 w-full max-w-[280px]">
-            {[1, 2, 3].map((q) => (
-              <button
-                key={q}
-                onClick={() => setQuantity(q)}
-                className={`flex-1 py-3 rounded-2xl font-black text-sm transition-all border-2 ${
-                  quantity === q 
-                  ? 'bg-gummy-pink border-gummy-pink text-white shadow-lg scale-105' 
-                  : 'bg-white border-pink-100 text-gummy-dark-purple hover:border-gummy-pink/30'
-                }`}
-              >
-                {q} {item.title.toLowerCase().includes('kit') ? (q === 1 ? 'Kit' : 'Kits') : (q === 1 ? 'Pote' : 'Potes')}
-              </button>
-            ))}
+      <div className="p-4 min-[360px]:p-5">
+        <div className="flex gap-3 min-[360px]:gap-4">
+          <div className="relative w-[40%] flex-shrink-0 self-start rounded-2xl bg-loja-creme p-2">
+            <span className="absolute left-2 top-2 z-10 rounded-full bg-loja-lime px-2 py-0.5 text-[11px] font-black text-gummy-dark-purple">
+              -{discountPercent}%
+            </span>
+            <SoftImg
+              src={item.img}
+              alt={item.title}
+              className="aspect-square w-full object-contain"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base min-[360px]:text-lg font-black leading-tight text-gummy-dark-purple font-display break-words">
+              {item.title}
+            </h3>
+            {item.benefits && (
+              <ul className="mt-2 flex flex-col gap-1.5">
+                {item.benefits.map((benefit: string) => (
+                  <li key={benefit} className="flex items-start gap-1.5 text-[11px] font-bold leading-snug text-slate-600">
+                    <Check className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-green-600" strokeWidth={3} />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
-      )}
 
-      {hasGuaranteedGift && (
-        <span className="mb-8 rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-widest text-gummy-pink shadow-sm">
-          Brinde Gummy Garantido!
-        </span>
-      )}
-      
-      <div className="flex flex-col items-center gap-1 mb-10">
-        <div className="flex items-baseline gap-1">
-          <span className="text-sm font-black text-[#3f3d56] uppercase">Por:</span>
-          <span className="text-4xl font-black text-[#3f3d56]">R$ {currentPrice}</span>
-        </div>
-        {(hasSelector || item.priceTagline) && (
-          <span className="text-[10px] text-green-600 font-black uppercase mt-1 tracking-widest">
-            {hasSelector
-              ? item.title.toLowerCase().includes('kit')
-                ? quantity === 1
-                  ? 'Mix completo para 30 dias'
-                  : quantity === 2
-                    ? 'Mix completo para 60 dias'
-                    : 'Mix completo para 90 dias'
-                : quantity === 1
-                  ? 'Tratamento para 30 dias'
-                  : quantity === 2
-                    ? 'Tratamento para 60 dias'
-                    : 'Tratamento para 90 dias'
-              : item.priceTagline}
-          </span>
+        {hasSelector && (
+          <div className="mt-5">
+            <span className="mb-2.5 block text-[10px] font-black uppercase tracking-[0.18em] text-loja-rosa">
+              Escolha a quantidade
+            </span>
+            <div className="grid grid-cols-3 gap-1.5 min-[340px]:gap-2">
+              {[1, 2, 3].map((q) => {
+                const selected = quantity === q;
+                return (
+                  <button
+                    type="button"
+                    key={q}
+                    onClick={() => setQuantity(q)}
+                    className={`relative min-w-0 rounded-2xl border-2 px-0.5 pb-2 pt-3 text-center transition-all ${
+                      selected ? 'border-loja-rosa bg-loja-rosa/5' : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    {q === 3 && !isKit && (
+                      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-loja-lime px-2 py-0.5 text-[9px] font-black uppercase text-gummy-dark-purple">
+                        Mais escolhido
+                      </span>
+                    )}
+                    <span className="block whitespace-nowrap text-xs min-[340px]:text-[13px] min-[360px]:text-sm font-black text-gummy-dark-purple">
+                      {q} {unitLabel(q)}
+                    </span>
+                    <span className={`block whitespace-nowrap text-[9px] min-[340px]:text-[10px] min-[360px]:text-[11px] font-bold ${selected ? 'text-loja-rosa' : 'text-slate-500'}`}>
+                      R$ {fmtBRL(getPrice(q))}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
-      </div>
 
-      <button 
-        onClick={() => onAddToCart({ 
-          ...item, 
-          price: currentPrice, 
-          title: hasSelector
-            ? `${item.title} (${quantity} ${item.title.toLowerCase().includes('kit') ? (quantity === 1 ? 'Kit' : 'Kits') : (quantity === 1 ? 'Pote' : 'Potes')})`
-            : item.title,
-        })}
-        className="w-full bg-[#d4f58c] text-[#3f3d56] font-black py-6 rounded-full flex items-center justify-center gap-3 text-xl shadow-md active:scale-95 transition-transform"
-      >
-        Adicionar ao carrinho <ShoppingCart className="w-6 h-6 flex-shrink-0" />
-      </button>
-    </div>
+        <div className="mt-4 rounded-2xl bg-loja-creme px-3 py-4 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span className="whitespace-nowrap text-xs font-bold text-slate-400 line-through">
+              de R$ {fmtBRL(oldTotal)}
+            </span>
+            <span className="whitespace-nowrap rounded-full bg-loja-rosa px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">
+              Economize R$ {fmtBRL(oldTotal - currentPriceValue)}
+            </span>
+          </div>
+          <div className="mt-1.5 flex items-start justify-center whitespace-nowrap font-black leading-none text-gummy-dark-purple">
+            <span className="mt-1 mr-1 text-base min-[360px]:text-lg">R$</span>
+            <span className="text-[34px] min-[360px]:text-[40px] tracking-tight">{currentPrice}</span>
+          </div>
+          <p className="mx-auto mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[11px] min-[360px]:text-xs font-bold text-green-700">
+            <span className="inline-flex items-center gap-1">
+              <Check className="h-3.5 w-3.5" strokeWidth={3} /> {tagline}
+            </span>
+            {hasSelector && quantity > 1 && (
+              <>
+                <span className="hidden min-[360px]:inline text-green-700/40">•</span>
+                <span className="whitespace-nowrap">R$ {fmtBRL(perUnit)} por {isKit ? 'kit' : 'pote'}</span>
+              </>
+            )}
+          </p>
+        </div>
+
+        {hasGuaranteedGift ? (
+          <div className="mt-3 flex items-center justify-center gap-2 rounded-full bg-loja-rosa/5 px-2 py-2 text-center text-[10px] min-[360px]:text-[11px] font-black uppercase tracking-wide text-loja-rosa">
+            <Gift className="h-4 w-4" /> Necessaire de brinde garantida
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setQuantity(3)}
+            className="mt-3 w-full text-center text-[11px] font-bold text-slate-500 underline decoration-dotted underline-offset-2"
+          >
+            🎁 Levando 3, você ganha uma necessaire de brinde
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => onAddToCart({
+            ...item,
+            price: currentPrice,
+            title: hasSelector ? `${item.title} (${quantity} ${unitLabel(quantity)})` : item.title,
+          })}
+          className="mt-4 w-full bg-loja-lime text-gummy-dark-purple font-black py-4 px-3 rounded-full flex items-center justify-center gap-2 whitespace-nowrap text-[13px] min-[340px]:text-sm min-[360px]:text-base uppercase tracking-tight shadow-[0_4px_0_#6f9a2a] active:translate-y-0.5 active:shadow-[0_2px_0_#6f9a2a] transition-all"
+        >
+          Adicionar ao carrinho <ShoppingCart className="hidden min-[340px]:block w-5 h-5 flex-shrink-0" />
+        </button>
+      </div>
+    </article>
   );
 };
 
 const BestSellers = ({ onAddToCart }: { onAddToCart: (product: any) => void }) => (
-  <section id="nossos-kits" className="bg-gummy-light-pink py-12 px-6 defer-paint">
-    <h2 className="text-3xl font-black text-gummy-dark-purple text-center mb-5 font-display uppercase tracking-tight">Nossos Kits</h2>
+  <section id="nossos-kits" className="scroll-mt-24 bg-loja-creme px-4 pt-6 pb-12">
+    <div className="mb-6 text-center">
+      <span className="text-[11px] font-black uppercase tracking-[0.2em] text-loja-rosa">Natal Gummy</span>
+      <h2 className="mt-1 text-[26px] min-[360px]:text-3xl font-black text-gummy-dark-purple font-display tracking-tight">
+        Escolha o presente
+      </h2>
+    </div>
 
-    <div className="mb-8 rounded-[34px] border border-white bg-white/80 p-5 text-center shadow-sm">
-      <span className="inline-flex rounded-full bg-[#d4f58c] px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-[#3f3d56]">
-        Brinde especial de hoje
+    <div className="mb-6 overflow-hidden rounded-[28px] bg-gradient-to-br from-loja-rosa to-loja-rosa-escuro p-5 text-center text-white shadow-lg">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-loja-lime px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-gummy-dark-purple">
+        <Gift className="h-3.5 w-3.5" /> Presente extra
       </span>
-      <h3 className="mt-4 text-xl font-black leading-tight text-gummy-dark-purple font-display">
+      <h3 className="mt-3 text-lg min-[360px]:text-xl font-black leading-tight font-display">
         Levando 3 unidades ou mais, você ganha uma linda necessaire
       </h3>
-      <p className="mt-2 text-xs font-bold leading-relaxed text-slate-500">
+      <p className="mt-1.5 text-xs font-medium leading-relaxed text-white/80">
         Perfeita para guardar seus gummies, maquiagem ou itens da rotina.
       </p>
-      <div className="mt-5 grid grid-cols-3 gap-2">
-        {[
-          'https://i.ibb.co/n8jLcYnx/image.png',
-          'https://i.ibb.co/fdSCSGTS/image.png',
-          'https://i.ibb.co/RkkWGRzV/image.png',
-        ].map((img, index) => (
-          <div key={img} className="overflow-hidden rounded-3xl bg-gummy-light-pink shadow-inner">
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        {GUMMY_GIFT_OPTIONS.map((opt, index) => (
+          <div key={opt.id} className="overflow-hidden rounded-2xl bg-white/95">
             <SoftImg
-              src={img}
+              src={opt.img}
               alt={`Necessaire brinde ${index + 1}`}
               className="aspect-square w-full object-cover"
               referrerPolicy="no-referrer"
@@ -854,105 +893,114 @@ const BestSellers = ({ onAddToCart }: { onAddToCart: (product: any) => void }) =
           </div>
         ))}
       </div>
-      <p className="mt-4 text-[10px] font-black uppercase tracking-widest text-gummy-pink">
-        Brinde aplicado em pedidos com 3 unidades ou mais
-      </p>
     </div>
-    
-    <div className="flex flex-col gap-8">
+
+    <div className="flex flex-col gap-6">
       {[
-        { 
-          title: 'Gummy® Hair - Cabelo & Pele', 
-          oldPrice: '127,00', 
-          price: '33,90', 
+        {
+          id: 'kit-trio',
+          title: 'Kit Gummy® Trio - Mix Completo',
+          oldPrice: '127,00',
+          price: '68,90',
+          prices: { 1: '68,90', 2: '116,90', 3: '149,90' },
+          img: 'https://i.ibb.co/pD42VtP/image.png',
+          benefits: ['Cuidado completo cabelo, corpo e sono', 'Combina os favoritos da marca', 'Melhor escolha para presentear'],
+          giftEligible: true,
+          highlight: 'Mais vendido de Natal',
+        },
+        {
+          id: 'kit-hair',
+          title: 'Gummy® Hair - Cabelo & Pele',
+          oldPrice: '127,00',
+          price: '33,90',
           prices: { 1: '33,90', 2: '56,90', 3: '67,90' },
-          discount: '-73%', 
-          installment: '2x R$ 16,95',
           img: 'https://i.ibb.co/xSk5wW9y/image.png',
           benefits: ['Auxilia no crescimento capilar', 'Fortalece unhas e cabelo', 'Com biotina e vitaminas']
         },
-        { 
-          title: 'Gummy® Apple - Metabolismo', 
-          oldPrice: '127,00', 
-          price: '34,90', 
+        {
+          id: 'kit-apple',
+          title: 'Gummy® Apple - Metabolismo',
+          oldPrice: '127,00',
+          price: '34,90',
           prices: { 1: '34,90', 2: '57,90', 3: '68,90' },
-          discount: '-72%', 
-          installment: '2x R$ 17,45',
           img: 'https://i.ibb.co/HDxQ7P5m/image.png',
           benefits: ['Ajuda na rotina de metabolismo', 'Apoia hábitos de bem-estar', 'Fórmula prática em goma']
         },
-        { 
-          title: 'Gummy® Night - Sono & Imunidade', 
-          oldPrice: '127,00', 
-          price: '32,90', 
+        {
+          id: 'kit-night',
+          title: 'Gummy® Night - Sono & Imunidade',
+          oldPrice: '127,00',
+          price: '32,90',
           prices: { 1: '32,90', 2: '55,90', 3: '66,90' },
-          discount: '-74%', 
-          installment: '2x R$ 16,45',
           img: 'https://i.ibb.co/0wFW3KJ/image.png',
           benefits: ['Contribui para noites mais tranquilas', 'Apoia a imunidade diária', 'Ideal para a rotina noturna']
         },
-        { 
-          title: 'Kit Gummy® Trio - Mix Completo', 
-          oldPrice: '127,00', 
-          price: '68,90', 
-          prices: { 1: '68,90', 2: '116,90', 3: '149,90' },
-          discount: '-46%', 
-          installment: '2x R$ 34,45',
-          img: 'https://i.ibb.co/pD42VtP/image.png',
-          benefits: ['Cuidado completo cabelo, corpo e sono', 'Combina os favoritos da marca', 'Melhor escolha para rotina completa'],
-          giftEligible: true
-        },
         {
+          id: 'kit-cronograma',
           title: 'Kit Gummy® Cronograma Capilar',
           oldPrice: '199,00',
           price: '129,90',
-          discount: '-45%',
-          installment: '2x R$ 64,95',
           img: 'https://iili.io/q6C4ocx.md.png',
           hideQuantity: true,
           priceTagline: 'Tratamento capilar completo',
           benefits: ['Cronograma completo para os fios', 'Ajuda na hidratação e fortalecimento', 'Ideal para tratamento capilar'],
           giftEligible: true,
         },
-      ].map((item, i) => (
-        <ProductCard key={i} item={item} i={i} onAddToCart={onAddToCart} />
+      ].map((item) => (
+        <ProductCard key={item.id} item={item} onAddToCart={onAddToCart} />
       ))}
     </div>
   </section>
 );
 
-const WhatsappCTA = () => (
-  <section className="px-6 py-6 bg-white defer-paint">
-    <SoftImg 
-      src="https://i.ibb.co/Z6YM1dHB/image.png" 
-      className="w-full rounded-[40px] shadow-lg" 
-      alt="WhatsApp CTA"
-      referrerPolicy="no-referrer" 
-    />
-  </section>
-);
+const StickyGiftBar = ({ hidden }: { hidden: boolean }) => {
+  const [show, setShow] = useState(false);
 
-const BlogSection = () => (
-  <section className="bg-gummy-light-pink py-12 px-6 defer-paint">
-    <h2 className="text-3xl font-black text-gummy-dark-purple text-center mb-10 font-display">Blog da Gummy</h2>
-    
-    <div className="bg-white rounded-[40px] overflow-hidden shadow-xl border border-slate-50">
-      <SoftImg src="https://i.ibb.co/r2VhFChq/image.png" className="w-full aspect-[4/3] object-cover" referrerPolicy="no-referrer" />
-      <div className="p-8">
-        <h3 className="text-xl font-black text-gummy-pink mb-6 leading-tight font-display">
-          Benefícios do zinco: por que esse mineral é essencial para seu corpo?
-        </h3>
-        <p className="text-sm text-slate-600 mb-8 leading-relaxed font-medium">
-          O zinco é um mineral essencial para o organismo mas que o corpo não consegue produzir naturalmente. É essencial em várias funções...
-        </p>
-        <div className="text-xs text-slate-400 mb-8 font-bold">12 de dezembro de 2025</div>
-        <button className="w-full btn-pink-gradient text-white font-black py-5 rounded-full text-sm uppercase tracking-widest transition-all">
-          VER DETALHES
-        </button>
-      </div>
-    </div>
-  </section>
-);
+  useEffect(() => {
+    const kits = document.getElementById('nossos-kits');
+    let pastHero = false;
+    let kitsVisible = false;
+    const update = () => setShow(pastHero && !kitsVisible);
+    const onScroll = () => {
+      pastHero = window.scrollY > 700;
+      update();
+    };
+    const io = kits
+      ? new IntersectionObserver(([entry]) => {
+          kitsVisible = entry.isIntersecting;
+          update();
+        })
+      : null;
+    if (kits && io) io.observe(kits);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      io?.disconnect();
+    };
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {show && !hidden && (
+        <motion.div
+          initial={{ y: 100 }}
+          animate={{ y: 0 }}
+          exit={{ y: 100 }}
+          transition={{ type: 'spring', damping: 24, stiffness: 260 }}
+          className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md px-4 pb-4"
+        >
+          <a
+            href="#nossos-kits"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-loja-lime py-4 text-sm min-[360px]:text-base font-black uppercase tracking-tight text-gummy-dark-purple shadow-[0_4px_0_#6f9a2a,0_12px_30px_rgba(0,0,0,0.25)]"
+          >
+            Escolher presentes <Gift className="h-5 w-5" />
+          </a>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
 
 const Footer = () => {
   const [openSection, setOpenSection] = useState<string | null>(null);
@@ -1017,7 +1065,7 @@ const Footer = () => {
       <div className="flex flex-col gap-2 mb-16">
         {sections.map((s) => (
           <div key={s.id} className="border-b border-gummy-pink/10">
-            <button 
+            <button
               onClick={() => toggle(s.id)}
               className="w-full py-5 flex items-center justify-between text-gummy-pink font-black text-sm tracking-tight"
             >
@@ -1026,7 +1074,7 @@ const Footer = () => {
             </button>
             <AnimatePresence>
               {openSection === s.id && (
-                <motion.div 
+                <motion.div
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -1094,6 +1142,11 @@ const CartDrawer = ({
     setLines((prev) => prev.filter((l) => l.id !== id));
   };
 
+  const potsInCart = countPotsInCartLines(lines);
+  const potsMissing = Math.max(0, GIFT_MIN_POT_COUNT - potsInCart);
+  const giftProgress = Math.min(100, (potsInCart / GIFT_MIN_POT_COUNT) * 100);
+  const itemCount = lines.reduce((acc, l) => acc + l.count, 0);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -1103,7 +1156,7 @@ const CartDrawer = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-black/45"
+            className="fixed inset-0 z-[60] bg-gummy-dark-purple/50 backdrop-blur-[2px]"
             onClick={onClose}
             aria-label="Fechar carrinho"
           />
@@ -1115,82 +1168,131 @@ const CartDrawer = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className="fixed right-0 top-0 z-[61] flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+            className="fixed right-0 top-0 z-[61] flex h-full w-full max-w-md flex-col bg-loja-creme shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h2 id="cart-drawer-title" className="font-display text-xl font-black text-gummy-dark-purple">
-                Carrinho
-              </h2>
+            <div className="flex items-center justify-between bg-white px-5 py-4 border-b border-loja-rosa/10">
+              <div className="flex items-center gap-2">
+                <ShoppingBag className="h-5 w-5 text-loja-rosa" />
+                <h2 id="cart-drawer-title" className="font-display text-xl font-black text-gummy-dark-purple">
+                  Seu carrinho
+                </h2>
+                {itemCount > 0 && (
+                  <span className="rounded-full bg-loja-rosa px-2 py-0.5 text-[11px] font-black text-white">
+                    {itemCount}
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full p-2 text-gummy-dark-purple hover:bg-slate-100 transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-loja-creme text-gummy-dark-purple transition-colors hover:bg-loja-rosa/10"
                 aria-label="Fechar"
               >
-                <X className="h-6 w-6" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
+            {lines.length > 0 && (
+              <div className="bg-white px-5 pb-4 pt-3">
+                {hasGummyGift ? (
+                  <div className="flex items-center gap-3 rounded-2xl bg-green-50 px-3 py-2.5 border border-green-100">
+                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-green-500 text-white">
+                      <Gift className="h-5 w-5" />
+                    </span>
+                    <div className="leading-tight">
+                      <p className="text-xs font-black text-green-700">Parabéns! Você ganhou uma necessaire</p>
+                      <p className="mt-0.5 text-[11px] font-medium text-green-700/80">Escolha o modelo na finalização.</p>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <p className="text-xs font-bold text-gummy-dark-purple">
+                      <Gift className="mr-1 inline h-4 w-4 -translate-y-px text-loja-rosa" />
+                      Falta{potsMissing > 1 ? 'm' : ''} <span className="font-black text-loja-rosa">{potsMissing} {potsMissing > 1 ? 'unidades' : 'unidade'}</span> para ganhar a necessaire
+                    </p>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-loja-creme">
+                      <div className="h-full rounded-full bg-loja-rosa transition-all duration-500" style={{ width: `${giftProgress}%` }} />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="flex-1 overflow-y-auto px-4 py-4">
               {lines.length === 0 ? (
-                <p className="text-center text-sm font-medium text-slate-500 py-12">
-                  Seu carrinho está vazio. Adicione produtos na loja.
-                </p>
+                <div className="flex flex-col items-center px-6 py-16 text-center">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-loja-rosa shadow-sm">
+                    <ShoppingBag className="h-7 w-7" />
+                  </span>
+                  <p className="mt-4 font-display text-lg font-black text-gummy-dark-purple">Seu carrinho está vazio</p>
+                  <p className="mt-1 text-sm font-medium text-slate-500">Escolha um kit e comece sua rotina Gummy.</p>
+                  <a
+                    href="#nossos-kits"
+                    onClick={onClose}
+                    className="mt-5 rounded-full bg-loja-rosa px-6 py-3 text-sm font-black uppercase tracking-wide text-white"
+                  >
+                    Ver kits
+                  </a>
+                </div>
               ) : (
-                <ul className="flex flex-col gap-4">
+                <ul className="flex flex-col gap-3">
                   {lines.map((line) => (
                     <li
                       key={line.id}
-                      className="flex gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 p-3"
+                      className="flex gap-3 rounded-3xl bg-white p-3 shadow-[0_4px_14px_rgba(209,77,133,0.07)]"
                     >
                       <SoftImg
                         src={line.img}
                         alt=""
-                        className="h-20 w-20 flex-shrink-0 rounded-xl bg-white object-contain p-1"
+                        className="h-16 w-16 min-[340px]:h-20 min-[340px]:w-20 flex-shrink-0 rounded-2xl bg-loja-creme object-contain p-1.5"
                         referrerPolicy="no-referrer"
                       />
-                      <div className="min-w-0 flex-1 flex flex-col gap-2">
-                        <h3 className="text-sm font-black leading-tight text-gummy-dark-purple">
-                          {line.title}
-                        </h3>
-                        <p className="text-sm font-black text-gummy-pink">
-                          R$ {formatMoneyBR(lineSubtotalBRL(line))}
-                          {line.count > 1 && (
-                            <span className="ml-1 text-[10px] font-bold text-slate-400">
-                              ({line.count} × R$ {line.price})
-                            </span>
-                          )}
-                        </p>
-                        <div className="flex items-center gap-2">
-                          <div className="flex items-center rounded-xl border border-slate-200 bg-white">
+                      <div className="min-w-0 flex-1 flex flex-col">
+                        <div className="flex items-start gap-2">
+                          <h3 className="min-w-0 flex-1 text-[13px] font-black leading-tight text-gummy-dark-purple">
+                            {line.title}
+                          </h3>
+                          <button
+                            type="button"
+                            onClick={() => removeLine(line.id)}
+                            className="-mr-1 -mt-1 flex-shrink-0 rounded-full p-1.5 text-slate-300 transition-colors hover:bg-red-50 hover:text-red-500"
+                            aria-label="Remover item"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2">
+                          <div className="flex items-center rounded-full bg-loja-creme">
                             <button
                               type="button"
                               onClick={() => decrement(line.id)}
-                              className="p-2 text-gummy-dark-purple hover:bg-slate-50 rounded-l-xl transition-colors"
+                              className="flex h-8 w-8 items-center justify-center rounded-full text-gummy-dark-purple transition-colors hover:bg-loja-rosa/10"
                               aria-label="Diminuir quantidade"
                             >
-                              <Minus className="h-4 w-4" />
+                              <Minus className="h-3.5 w-3.5" strokeWidth={3} />
                             </button>
-                            <span className="min-w-[2rem] text-center text-sm font-black text-gummy-dark-purple">
+                            <span className="min-w-[1.5rem] text-center text-sm font-black text-gummy-dark-purple">
                               {line.count}
                             </span>
                             <button
                               type="button"
                               onClick={() => increment(line.id)}
-                              className="p-2 text-gummy-dark-purple hover:bg-slate-50 rounded-r-xl transition-colors"
+                              className="flex h-8 w-8 items-center justify-center rounded-full text-gummy-dark-purple transition-colors hover:bg-loja-rosa/10"
                               aria-label="Aumentar quantidade"
                             >
-                              <Plus className="h-4 w-4" />
+                              <Plus className="h-3.5 w-3.5" strokeWidth={3} />
                             </button>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => removeLine(line.id)}
-                            className="ml-auto p-2 text-red-500 hover:bg-red-50 rounded-xl transition-colors"
-                            aria-label="Remover item"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
+                          <div className="text-right leading-tight">
+                            {line.count > 1 && (
+                              <span className="block text-[10px] font-bold text-slate-400">
+                                {line.count} × R$ {line.price}
+                              </span>
+                            )}
+                            <span className="whitespace-nowrap text-[15px] min-[340px]:text-base font-black text-gummy-dark-purple">
+                              R$ {formatMoneyBR(lineSubtotalBRL(line))}
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </li>
@@ -1199,41 +1301,43 @@ const CartDrawer = ({
               )}
             </div>
 
-            <div className="border-t border-slate-100 bg-white p-5 space-y-4 shadow-[0_-8px_24px_rgba(0,0,0,0.06)]">
-              {hasGummyGift && (
-                <div className="rounded-2xl border border-gummy-pink/20 bg-gummy-light-pink px-4 py-3 text-center">
-                  <p className="text-xs font-black uppercase tracking-widest text-gummy-pink">
-                    Brinde Gummy garantido!
-                  </p>
-                  <p className="mt-1 text-[11px] font-medium leading-snug text-slate-600">
-                    Você vai receber uma necessaire no pedido.
-                  </p>
+            {lines.length > 0 && (
+              <div className="bg-white px-5 pb-5 pt-4 shadow-[0_-8px_24px_rgba(63,61,86,0.06)]">
+                <div className="flex flex-col gap-1.5 text-sm">
+                  <div className="flex justify-between">
+                    <span className="font-medium text-slate-500">Subtotal</span>
+                    <span className="font-bold text-gummy-dark-purple">R$ {formatMoneyBR(subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="font-medium text-slate-500">Frete</span>
+                    <span className="font-black text-green-600">Grátis</span>
+                  </div>
+                  <div className="mt-1 flex items-baseline justify-between border-t border-dashed border-slate-200 pt-2.5">
+                    <span className="font-black text-gummy-dark-purple">Total</span>
+                    <span className="text-2xl font-black text-gummy-dark-purple">R$ {formatMoneyBR(subtotal)}</span>
+                  </div>
                 </div>
-              )}
-              <div className="flex justify-between items-baseline">
-                <span className="text-sm font-bold text-slate-500">Subtotal</span>
-                <span className="text-xl font-black text-gummy-dark-purple">
-                  R$ {formatMoneyBR(subtotal)}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onCheckout();
+                  }}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-loja-lime py-4 text-base font-black uppercase tracking-tight text-gummy-dark-purple shadow-[0_4px_0_#6f9a2a] transition-all active:translate-y-0.5 active:shadow-[0_2px_0_#6f9a2a]"
+                >
+                  Finalizar compra <ArrowRight className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="mt-2 w-full py-2.5 text-xs font-black uppercase tracking-widest text-loja-rosa"
+                >
+                  Continuar comprando
+                </button>
+                <p className="flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <ShieldCheck className="h-3.5 w-3.5 text-green-500" /> Pagamento seguro via Pix
+                </p>
               </div>
-              <button
-                type="button"
-                disabled={lines.length === 0}
-                onClick={() => {
-                  onCheckout();
-                }}
-                className="w-full btn-pink-gradient py-4 rounded-full font-black text-white shadow-lg active:scale-[0.98] transition-transform disabled:opacity-40 disabled:grayscale"
-              >
-                Finalizar pedido
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="w-full py-3 text-sm font-black uppercase tracking-widest text-gummy-pink"
-              >
-                Continuar comprando
-              </button>
-            </div>
+            )}
           </motion.aside>
         </>
       )}
@@ -1344,6 +1448,7 @@ const getPixChargeFromResponse = (responseJson: any): PixChargeData | null => {
     data?.pix_payload ??
     data?.copy_paste ??
     data?.pixCopyPaste ??
+    data?.pix?.code ??
     data?.pix?.copy_paste ??
     data?.pix?.payload ??
     data?.payment?.pix?.copy_paste ??
@@ -1359,6 +1464,7 @@ const getPixChargeFromResponse = (responseJson: any): PixChargeData | null => {
     data?.qr_code_url ??
     data?.qrCodeUrl ??
     data?.pix_qr_code ??
+    data?.pix?.qr_code_base64 ??
     data?.pix?.qr_code ??
     data?.payment?.pix?.qr_code ??
     data?.payment?.pix?.qr_code_url ??
@@ -1602,7 +1708,7 @@ const Checkout = ({
 
     let isCancelled = false;
     let inFlight = false;
-    let intervalId: ReturnType<typeof setInterval>;
+    let intervalId: number;
 
     const checkOrderStatus = async () => {
       if (isCancelled || hasRedirectedAfterPayment.current || inFlight) return;
@@ -1686,10 +1792,10 @@ const Checkout = ({
     }));
 
     return (
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="min-h-screen bg-slate-50 p-6 flex flex-col items-center"
+        className="min-h-screen bg-loja-creme px-4 py-6 flex flex-col items-center"
       >
         <div className="w-full max-w-md bg-white rounded-[40px] shadow-xl overflow-hidden border border-slate-100">
           <div className="flex justify-center bg-white px-8 pt-8 pb-4">
@@ -1716,10 +1822,10 @@ const Checkout = ({
             {/* QR Code */}
             <div className="relative mb-8 group">
               <div className="absolute -inset-4 bg-gummy-pink/5 rounded-[40px] blur-xl group-hover:bg-gummy-pink/10 transition-colors" />
-              <div className="relative bg-white p-6 rounded-[32px] shadow-2xl border border-slate-50">
-                <SoftImg 
-                  src={pixData?.qrCodeUrl} 
-                  alt="PIX QR Code" 
+              <div className="relative bg-white p-4 min-[360px]:p-5 rounded-[28px] shadow-2xl border border-slate-50">
+                <SoftImg
+                  src={pixData?.qrCodeUrl}
+                  alt="PIX QR Code"
                   className="w-48 h-48"
                 />
               </div>
@@ -1735,12 +1841,12 @@ const Checkout = ({
             </div>
 
             {/* Botão Copiar */}
-            <button 
+            <button
               onClick={handleCopyPix}
               disabled={isPaid}
               className={`w-full mb-8 py-5 rounded-full font-black flex items-center justify-center gap-3 transition-all active:scale-95 ${
-                copied 
-                ? 'bg-green-500 text-white shadow-green-200' 
+                copied
+                ? 'bg-green-500 text-white shadow-green-200'
                 : 'bg-gummy-dark-purple text-white shadow-xl shadow-slate-200'
               } disabled:opacity-60`}
             >
@@ -1842,7 +1948,7 @@ const Checkout = ({
           </div>
         </div>
 
-        <button 
+        <button
           onClick={onClose}
           className="mt-8 text-gummy-pink font-black text-sm uppercase tracking-widest hover:opacity-80 transition-opacity"
         >
@@ -1852,41 +1958,64 @@ const Checkout = ({
     );
   }
 
+  const checkoutMissing = (() => {
+    if (!formData.name || !formData.email) return 'Preencha seu nome e e-mail para continuar.';
+    if (onlyDigits(formData.cpf).length !== 11 || !isValidCpf(formData.cpf)) return 'Informe um CPF válido para continuar.';
+    if (onlyDigits(formData.phone).length < 10) return 'Informe seu WhatsApp com DDD para continuar.';
+    if (cepDigits.length !== 8 || cepApiInvalid) return 'Digite um CEP válido para calcular a entrega.';
+    if (!formData.street || !formData.number || !formData.neighborhood || !formData.city || !formData.state)
+      return 'Complete o endereço (rua, número, bairro, cidade e UF).';
+    if (!shipping) return 'Escolha uma opção de frete.';
+    if (hasGummyGift && !giftChoiceId) return 'Escolha o modelo da sua necessaire de brinde.';
+    return null;
+  })();
+
   return (
-    <div className="min-h-screen bg-slate-50 pb-10">
-      <div className="bg-white p-4 sticky top-0 z-50 flex items-center justify-between shadow-sm">
-        <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
-          <ArrowLeft className="w-6 h-6 text-gummy-dark-purple" />
-        </button>
-        <SoftImg 
-          src="https://i.ibb.co/JYBVHhH/image.png" 
-          alt="Gummy Original" 
-          className="h-6 object-contain"
-          referrerPolicy="no-referrer"
-        />
-        <div className="w-10" />
+    <div className="min-h-screen bg-loja-creme pb-10">
+      <div className="sticky top-0 z-50 bg-white shadow-sm">
+        <div className="flex items-center justify-between px-3 py-3">
+          <button
+            onClick={onClose}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-loja-creme transition-colors hover:bg-loja-rosa/10"
+            aria-label="Voltar para a loja"
+          >
+            <ArrowLeft className="h-5 w-5 text-gummy-dark-purple" />
+          </button>
+          <SoftImg
+            src="https://i.ibb.co/JYBVHhH/image.png"
+            alt="Gummy Original"
+            className="h-7 object-contain"
+            referrerPolicy="no-referrer"
+          />
+          <span className="flex w-20 items-center justify-end gap-1 text-[10px] font-black uppercase leading-tight tracking-wide text-green-600">
+            <ShieldCheck className="h-4 w-4 flex-shrink-0" /> Compra segura
+          </span>
+        </div>
+        <div className="bg-loja-rosa py-1.5 text-center text-[11px] font-black uppercase tracking-wider text-white">
+          Frete grátis para todo o Brasil
+        </div>
       </div>
 
-      <div className="p-6 max-w-md mx-auto flex flex-col gap-6">
+      <div className="px-3 py-5 min-[360px]:p-4 max-w-md mx-auto flex flex-col gap-4">
         {/* Resumo do Pedido */}
-        <section className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-100">
-          <h3 className="font-black text-gummy-dark-purple mb-4 flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-gummy-pink" /> Resumo do Pedido
+        <section className="bg-white p-4 min-[360px]:p-5 rounded-3xl shadow-[0_4px_18px_rgba(209,77,133,0.07)]">
+          <h3 className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-400">
+            <ShoppingBag className="h-4 w-4 text-loja-rosa" /> Seu pedido
           </h3>
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-3">
             {lines.map((line) => (
               <li key={line.id} className="flex gap-3 items-center">
                 <SoftImg
                   src={line.img}
                   alt=""
-                  className="w-16 h-16 object-contain bg-slate-50 rounded-2xl p-2 flex-shrink-0"
+                  className="w-14 h-14 object-contain bg-loja-creme rounded-2xl p-1.5 flex-shrink-0"
                   referrerPolicy="no-referrer"
                 />
                 <div className="flex-1 min-w-0">
                   <h4 className="font-black text-xs text-gummy-dark-purple leading-tight">
                     {line.count > 1 ? `${line.title} ×${line.count}` : line.title}
                   </h4>
-                  <span className="text-gummy-pink font-black text-base">
+                  <span className="mt-0.5 block text-sm font-black text-loja-rosa">
                     R$ {formatMoneyBR(lineSubtotalBRL(line))}
                   </span>
                 </div>
@@ -1896,32 +2025,36 @@ const Checkout = ({
         </section>
 
         {/* Dados Pessoais */}
-        <section className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-100">
-          <h3 className="font-black text-gummy-dark-purple mb-4 flex items-center gap-2">
-            <User className="w-5 h-5 text-gummy-pink" /> Dados Pessoais
-          </h3>
+        <section className="bg-white p-4 min-[360px]:p-5 rounded-3xl shadow-[0_4px_18px_rgba(209,77,133,0.07)]">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-loja-rosa text-sm font-black text-white">1</span>
+            <h3 className="font-display text-base font-black leading-tight text-gummy-dark-purple">
+              Seus dados
+              <span className="block text-[11px] font-medium text-slate-400">Para enviarmos a confirmação do pedido</span>
+            </h3>
+          </div>
           <div className="grid gap-3">
-            <input 
-              type="text" 
-              placeholder="Nome Completo" 
-              className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors"
+            <input
+              type="text"
+              placeholder="Nome Completo"
+              className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all"
               value={formData.name}
               onChange={(e) => setFormData({...formData, name: e.target.value})}
             />
-            <input 
-              type="email" 
-              placeholder="E-mail" 
-              className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors"
+            <input
+              type="email"
+              placeholder="E-mail"
+              className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all"
               value={formData.email}
               onChange={(e) => setFormData({...formData, email: e.target.value})}
             />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <div className="flex flex-col gap-1">
-              <input 
-                type="text" 
-                placeholder="CPF" 
-                className={`w-full bg-slate-50 border rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none transition-colors ${
-                  cpfError ? 'border-red-500 focus:border-red-500' : 'border-slate-100 focus:border-gummy-pink'
+              <input
+                type="text"
+                placeholder="CPF"
+                className={`w-full bg-white border rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-loja-rosa/10 transition-all ${
+                  cpfError ? 'border-red-500 focus:border-red-500' : 'border-slate-200 focus:border-loja-rosa'
                 }`}
                 value={formatCpf(formData.cpf)}
                 onChange={(e) => setFormData({...formData, cpf: e.target.value})}
@@ -1937,10 +2070,10 @@ const Checkout = ({
                 </p>
               )}
               </div>
-              <input 
-                type="text" 
-                placeholder="WhatsApp" 
-                className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors"
+              <input
+                type="text"
+                placeholder="WhatsApp"
+                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all"
                 value={formatPhone(formData.phone)}
                 onChange={(e) => setFormData({...formData, phone: e.target.value})}
                 inputMode="numeric"
@@ -1951,17 +2084,21 @@ const Checkout = ({
         </section>
 
         {/* Entrega */}
-        <section className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-100">
-          <h3 className="font-black text-gummy-dark-purple mb-4 flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-gummy-pink" /> Endereço de Entrega
-          </h3>
+        <section className="bg-white p-4 min-[360px]:p-5 rounded-3xl shadow-[0_4px_18px_rgba(209,77,133,0.07)]">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-loja-rosa text-sm font-black text-white">2</span>
+            <h3 className="font-display text-base font-black leading-tight text-gummy-dark-purple">
+              Endereço de entrega
+              <span className="block text-[11px] font-medium text-slate-400">Digite o CEP que completamos o resto</span>
+            </h3>
+          </div>
           <div className="grid gap-3">
             <div className="relative flex flex-col gap-1">
-              <input 
-                type="text" 
-                placeholder="CEP" 
-                className={`w-full bg-slate-50 border rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none transition-colors ${
-                  cepError ? 'border-red-500 focus:border-red-500' : 'border-slate-100 focus:border-gummy-pink'
+              <input
+                type="text"
+                placeholder="CEP"
+                className={`w-full bg-white border rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-loja-rosa/10 transition-all ${
+                  cepError ? 'border-red-500 focus:border-red-500' : 'border-slate-200 focus:border-loja-rosa'
                 }`}
                 value={formatCep(formData.cep)}
                 onChange={handleCepChange}
@@ -1969,7 +2106,7 @@ const Checkout = ({
                 inputMode="numeric"
                 maxLength={9}
               />
-              {loadingCep && <Loader2 className="w-5 h-5 text-gummy-pink animate-spin absolute right-4 top-4" />}
+              {loadingCep && <Loader2 className="w-5 h-5 text-loja-rosa animate-spin absolute right-4 top-4" />}
               {cepLengthError && (
                 <p className="text-xs text-red-600 font-bold px-1">CEP deve ter 8 dígitos.</p>
               )}
@@ -1977,48 +2114,48 @@ const Checkout = ({
                 <p className="text-xs text-red-600 font-bold px-1">CEP não encontrado. Verifique o número.</p>
               )}
             </div>
-            <input 
-              type="text" 
-              placeholder="Rua / Logradouro" 
-              className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors"
+            <input
+              type="text"
+              placeholder="Rua / Logradouro"
+              className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all"
               value={formData.street}
               onChange={(e) => setFormData({...formData, street: e.target.value})}
             />
             <div className="grid grid-cols-3 gap-3">
-              <input 
-                type="text" 
-                placeholder="Nº" 
-                className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors"
+              <input
+                type="text"
+                placeholder="Nº"
+                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all"
                 value={formData.number}
                 onChange={(e) => setFormData({...formData, number: e.target.value})}
               />
-              <input 
-                type="text" 
-                placeholder="Compl." 
-                className="col-span-2 w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors"
+              <input
+                type="text"
+                placeholder="Compl."
+                className="col-span-2 w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all"
                 value={formData.complement}
                 onChange={(e) => setFormData({...formData, complement: e.target.value})}
               />
             </div>
-            <input 
-              type="text" 
-              placeholder="Bairro" 
-              className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors"
+            <input
+              type="text"
+              placeholder="Bairro"
+              className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all"
               value={formData.neighborhood}
               onChange={(e) => setFormData({...formData, neighborhood: e.target.value})}
             />
-            <div className="grid grid-cols-4 gap-3">
-              <input 
-                type="text" 
-                placeholder="Cidade" 
-                className="col-span-3 w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors"
+            <div className="grid grid-cols-[minmax(0,1fr)_72px] gap-3">
+              <input
+                type="text"
+                placeholder="Cidade"
+                className="min-w-0 w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all"
                 value={formData.city}
                 onChange={(e) => setFormData({...formData, city: e.target.value})}
               />
-              <input 
-                type="text" 
-                placeholder="UF" 
-                className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 text-sm font-medium focus:outline-none focus:border-gummy-pink transition-colors text-center"
+              <input
+                type="text"
+                placeholder="UF"
+                className="min-w-0 w-full px-2 bg-white border border-slate-200 rounded-xl py-3.5 text-base font-medium text-gummy-dark-purple placeholder:text-slate-400 focus:outline-none focus:border-loja-rosa focus:ring-4 focus:ring-loja-rosa/10 transition-all text-center uppercase"
                 value={formData.state}
                 onChange={(e) => setFormData({...formData, state: e.target.value})}
               />
@@ -2027,13 +2164,15 @@ const Checkout = ({
         </section>
 
         {/* Order bumps */}
-        <section className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-100">
-          <h3 className="font-black text-gummy-dark-purple mb-1 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-gummy-pink" /> Ofertas especiais
-          </h3>
-          <p className="text-[11px] text-slate-500 font-medium mb-4 leading-snug">
-            Adicione ao seu pedido com preço especial:
-          </p>
+        <section className="bg-white p-4 min-[360px]:p-5 rounded-3xl shadow-[0_4px_18px_rgba(209,77,133,0.07)]">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 font-display text-base font-black text-gummy-dark-purple">
+              <Sparkles className="h-5 w-5 flex-shrink-0 text-loja-rosa" /> <span className="whitespace-nowrap">Aproveite também</span>
+            </h3>
+            <span className="hidden min-[360px]:block whitespace-nowrap rounded-full bg-loja-lime px-2 py-1 text-[9px] min-[360px]:text-[10px] font-black uppercase text-gummy-dark-purple">
+              Só nesta compra
+            </span>
+          </div>
           <div className="flex flex-col gap-3">
             {CHECKOUT_ORDER_BUMPS.map((b) => {
               const selected = !!bumpSelections[b.id];
@@ -2044,16 +2183,16 @@ const Checkout = ({
                   onClick={() =>
                     setBumpSelections((prev) => ({ ...prev, [b.id]: !prev[b.id] }))
                   }
-                  className={`flex gap-3 items-start w-full text-left rounded-2xl border-2 p-3 transition-all ${
+                  className={`flex gap-2.5 min-[360px]:gap-3 items-start w-full text-left rounded-2xl border-2 p-2.5 min-[360px]:p-3 transition-all ${
                     selected
-                      ? 'border-gummy-pink bg-gummy-pink/5 shadow-sm'
-                      : 'border-slate-100 bg-slate-50/50 hover:border-gummy-pink/30'
+                      ? 'border-loja-rosa bg-loja-rosa/5'
+                      : 'border-dashed border-loja-rosa/30 bg-white hover:border-loja-rosa/60'
                   }`}
                 >
                   <span
                     className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border-2 mt-0.5 ${
                       selected
-                        ? 'border-gummy-pink bg-gummy-pink text-white'
+                        ? 'border-loja-rosa bg-loja-rosa text-white'
                         : 'border-slate-300 bg-white'
                     }`}
                   >
@@ -2062,7 +2201,7 @@ const Checkout = ({
                   <SoftImg
                     src={b.img}
                     alt=""
-                    className="h-16 w-16 flex-shrink-0 rounded-xl bg-white object-contain p-1 border border-slate-100"
+                    className="h-14 w-14 min-[360px]:h-16 min-[360px]:w-16 flex-shrink-0 rounded-xl bg-loja-creme object-contain p-1"
                     referrerPolicy="no-referrer"
                   />
                   <div className="min-w-0 flex-1">
@@ -2072,9 +2211,16 @@ const Checkout = ({
                     <p className="text-[11px] text-slate-600 font-semibold leading-snug mt-1.5">
                       {b.description}
                     </p>
-                    <p className="text-gummy-pink font-black text-sm mt-2">
-                      R$ {b.price}
-                    </p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+                      <span className="whitespace-nowrap text-sm font-black text-loja-rosa">+ R$ {b.price}</span>
+                      <span
+                        className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${
+                          selected ? 'bg-green-100 text-green-700' : 'bg-loja-creme text-loja-rosa'
+                        }`}
+                      >
+                        {selected ? '✓ Adicionado' : 'Adicionar'}
+                      </span>
+                    </div>
                   </div>
                 </button>
               );
@@ -2083,9 +2229,9 @@ const Checkout = ({
         </section>
 
         {hasGummyGift && (
-          <section className="bg-white p-5 rounded-[32px] shadow-sm border border-gummy-pink/15">
-            <h3 className="font-black text-gummy-dark-purple mb-1 text-sm">
-              Escolha sua necessaire
+          <section className="bg-white p-4 min-[360px]:p-5 rounded-3xl border-2 border-loja-rosa/20 shadow-[0_4px_18px_rgba(209,77,133,0.07)]">
+            <h3 className="mb-1 flex items-center gap-2 font-display text-base font-black text-gummy-dark-purple">
+              <Gift className="h-5 w-5 text-loja-rosa" /> Escolha sua necessaire
             </h3>
             <p className="text-[11px] text-slate-500 font-medium mb-4 leading-snug">
               Brinde Gummy garantido no seu pedido. Selecione o modelo:
@@ -2098,10 +2244,10 @@ const Checkout = ({
                     key={gift.id}
                     type="button"
                     onClick={() => setGiftChoiceId(gift.id)}
-                    className={`rounded-2xl border-2 p-2 transition-all ${
+                    className={`relative rounded-2xl border-2 p-1.5 transition-all ${
                       selected
-                        ? 'border-gummy-pink bg-gummy-pink/5 shadow-sm'
-                        : 'border-slate-100 bg-slate-50/80 hover:border-gummy-pink/30'
+                        ? 'border-loja-rosa bg-loja-rosa/5'
+                        : 'border-slate-100 bg-white hover:border-loja-rosa/30'
                     }`}
                   >
                     <SoftImg
@@ -2110,7 +2256,12 @@ const Checkout = ({
                       className="aspect-square w-full rounded-xl object-cover"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="mt-2 block text-[10px] font-black uppercase tracking-wide text-gummy-dark-purple">
+                    {selected && (
+                      <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-loja-rosa text-white">
+                        <Check className="h-3 w-3" strokeWidth={3} />
+                      </span>
+                    )}
+                    <span className={`mt-1.5 block text-[10px] font-black uppercase tracking-wide ${selected ? 'text-loja-rosa' : 'text-gummy-dark-purple'}`}>
                       {gift.label}
                     </span>
                   </button>
@@ -2122,24 +2273,24 @@ const Checkout = ({
 
         {/* Frete */}
         {cepDigits.length === 8 && !cepApiInvalid && (
-          <section className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-100">
-            <h3 className="font-black text-gummy-dark-purple mb-4 flex items-center gap-2">
-              <Truck className="w-5 h-5 text-gummy-pink" /> Opções de Frete
+          <section className="bg-white p-4 min-[360px]:p-5 rounded-3xl shadow-[0_4px_18px_rgba(209,77,133,0.07)]">
+            <h3 className="mb-3 flex items-center gap-2 font-display text-base font-black text-gummy-dark-purple">
+              <Truck className="h-5 w-5 text-loja-rosa" /> Escolha o frete
             </h3>
             <div className="grid gap-3">
-              <button 
+              <button
                 onClick={() => setShipping('free')}
-                className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all ${shipping === 'free' ? 'border-gummy-pink bg-gummy-pink/5' : 'border-slate-100 bg-white'}`}
+                className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all ${shipping === 'free' ? 'border-loja-rosa bg-loja-rosa/5' : 'border-slate-100 bg-white'}`}
               >
                 <div className="flex flex-col items-start">
                   <span className="text-sm font-black text-gummy-dark-purple">Frete Grátis</span>
                   <span className="text-[10px] text-slate-400 font-bold uppercase">7 a 12 dias úteis</span>
                 </div>
-                <span className="text-green-500 font-black text-sm uppercase">Grátis</span>
+                <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-black uppercase text-green-700">Grátis</span>
               </button>
-              <button 
+              <button
                 onClick={() => setShipping('sedex')}
-                className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all ${shipping === 'sedex' ? 'border-gummy-pink bg-gummy-pink/5' : 'border-slate-100 bg-white'}`}
+                className={`flex items-center justify-between p-4 rounded-2xl border-2 transition-all ${shipping === 'sedex' ? 'border-loja-rosa bg-loja-rosa/5' : 'border-slate-100 bg-white'}`}
               >
                 <div className="flex flex-col items-start">
                   <span className="text-sm font-black text-gummy-dark-purple">SEDEX</span>
@@ -2152,25 +2303,28 @@ const Checkout = ({
         )}
 
         {/* Pagamento */}
-        <section className="bg-white p-6 rounded-[32px] shadow-sm border border-slate-100">
-          <h3 className="font-black text-gummy-dark-purple mb-4 flex items-center gap-2">
-            <CreditCard className="w-5 h-5 text-gummy-pink" /> Método de Pagamento
-          </h3>
+        <section className="bg-white p-4 min-[360px]:p-5 rounded-3xl shadow-[0_4px_18px_rgba(209,77,133,0.07)]">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-loja-rosa text-sm font-black text-white">3</span>
+            <h3 className="font-display text-base font-black leading-tight text-gummy-dark-purple">
+              Pagamento
+            </h3>
+          </div>
           <div className="flex flex-col gap-3">
-            <div className="p-4 rounded-2xl border-2 border-gummy-pink bg-gummy-pink/5 flex items-center justify-between">
+            <div className="p-4 rounded-2xl border-2 border-loja-rosa bg-loja-rosa/5 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                  <QrCode className="w-6 h-6 text-gummy-pink" />
+                  <QrCode className="w-6 h-6 text-loja-rosa" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-black text-gummy-dark-purple">PIX</span>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase">Aprovação imediata</span>
+                  <span className="text-sm font-black text-gummy-dark-purple">Pix</span>
+                  <span className="text-[10px] text-green-600 font-black uppercase">Aprovação imediata</span>
                 </div>
               </div>
-              <div className="w-5 h-5 rounded-full border-4 border-gummy-pink bg-white" />
+              <div className="w-5 h-5 rounded-full border-[5px] border-loja-rosa bg-white" />
             </div>
 
-            <div className="p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/70 flex items-center justify-between opacity-70">
+            <div className="p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 flex items-center justify-between opacity-60">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
                   <CreditCard className="w-6 h-6 text-slate-400" />
@@ -2186,8 +2340,8 @@ const Checkout = ({
         </section>
 
         {/* Resumo Final */}
-        <div className="p-6 bg-white border border-slate-100 shadow-sm rounded-[32px] mt-4">
-          <h3 className="font-black text-gummy-dark-purple mb-4 text-sm uppercase tracking-widest">Resumo do Pedido</h3>
+        <div className="p-4 min-[360px]:p-5 bg-white rounded-3xl shadow-[0_4px_18px_rgba(209,77,133,0.07)]">
+          <h3 className="mb-4 text-xs font-black uppercase tracking-widest text-slate-400">Resumo do pedido</h3>
           <div className="flex flex-col gap-3 mb-6">
             {bumpsSubtotalCents > 0 ? (
               <>
@@ -2220,18 +2374,23 @@ const Checkout = ({
             )}
             <div className="flex justify-between items-center text-sm">
               <span className="text-slate-400 font-medium">Frete</span>
-              <span className={`font-bold text-right ${shipping === 'free' ? 'text-green-500' : 'text-gummy-dark-purple'}`}>
+              <span className={`font-bold text-right ${shipping === 'free' ? 'text-green-600' : 'text-gummy-dark-purple'}`}>
                 {shipping === 'free' ? 'Grátis' : shipping === 'sedex' ? 'R$ 19,54' : 'A calcular'}
               </span>
             </div>
-            <div className="h-px bg-slate-100 my-1" />
+            <div className="my-1 border-t border-dashed border-slate-200" />
             <div className="flex justify-between items-center">
               <span className="text-gummy-dark-purple font-black">Total</span>
-              <span className="text-2xl font-black text-gummy-pink">R$ {total.toFixed(2).replace('.', ',')}</span>
+              <span className="text-3xl font-black text-gummy-dark-purple">R$ {total.toFixed(2).replace('.', ',')}</span>
             </div>
           </div>
-          
-          <button 
+
+          {checkoutMissing && !isCreatingPix && (
+            <p className="mb-3 rounded-xl bg-loja-creme px-3 py-2 text-center text-[11px] font-bold text-loja-rosa">
+              {checkoutMissing}
+            </p>
+          )}
+          <button
             disabled={
               isCreatingPix ||
               !shipping ||
@@ -2250,14 +2409,22 @@ const Checkout = ({
               !formData.state
             }
             onClick={createPixCharge}
-            className="w-full btn-pink-gradient text-white py-5 rounded-full font-black text-lg shadow-xl active:scale-95 transition-transform disabled:opacity-50 disabled:grayscale"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-loja-lime px-3 py-4 text-base min-[360px]:text-lg font-black uppercase tracking-tight text-gummy-dark-purple shadow-[0_4px_0_#6f9a2a] transition-all active:translate-y-0.5 active:shadow-[0_2px_0_#6f9a2a] disabled:translate-y-0 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
           >
-            {isCreatingPix ? 'GERANDO PIX...' : 'FINALIZAR PAGAMENTO'}
+            {isCreatingPix ? (
+              <>
+                <Loader2 className="h-5 w-5 animate-spin" /> Gerando Pix...
+              </>
+            ) : (
+              <>
+                <QrCode className="h-5 w-5" /> Finalizar com Pix
+              </>
+            )}
           </button>
           {pixError && (
             <p className="mt-3 text-xs text-red-500 font-bold text-center">{pixError}</p>
           )}
-          
+
           <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4 text-green-500" /> Compra 100% Segura e Criptografada
           </div>
@@ -2338,16 +2505,15 @@ export default function App() {
             <Header cartItemCount={cartItemCount} onOpenCart={() => setCartOpen(true)} />
             <main>
               <Hero />
-              <CategoryTabs />
               <ProductBenefits />
               <InfluencerCarousel />
-              <CategoriesGrid />
-              <CustomerReviews />
+              <CategoriesShowcase />
               <BestSellers onAddToCart={addToCart} />
-              <WhatsappCTA />
-              <BlogSection />
+              <CustomerReviews />
             </main>
             <Footer />
+            <div className="h-24" aria-hidden="true" />
+            <StickyGiftBar hidden={cartOpen} />
           </motion.div>
         )}
       </AnimatePresence>

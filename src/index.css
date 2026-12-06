@@ -7,9 +7,16 @@
   --color-gummy-light-pink: #fce4ec;
   --color-gummy-green: #9cdb6d;
   --color-gummy-dark-purple: #3f3d56;
+  --color-loja-rosa: #d14d85;
+  --color-loja-rosa-escuro: #b03a6d;
+  --color-loja-lime: #c6ef7e;
+  --color-loja-creme: #fff4f8;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply font-sans bg-white text-slate-900 antialiased;
   }
